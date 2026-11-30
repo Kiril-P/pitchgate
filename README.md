@@ -63,7 +63,7 @@ Every variable each service reads, as in `system.yaml`. Secrets have no default;
 | `VERSION` | `dev` | Commit SHA reported by `/health`; set at image build time |
 | `DB_CONNECT_ATTEMPTS` | `8` | Connection attempts at startup while a paused database resumes (backoff 2 to 20 s) |
 | `REVIEW_URL` | `http://review:8000` | Base URL of the review service |
-| `REVIEW_TIMEOUT_S` | `5` | Timeout for calls to review that do not wait on Jev or Chef |
+| `REVIEW_TIMEOUT_S` | `25` | Timeout for calls to review that do not wait on Jev or Chef; long enough for a sleeping review to start |
 | `REVIEW_SLOW_TIMEOUT_S` | `30` | Timeout for calls that wait on Jev or Chef (the schema's limit) |
 | `ORGANIZER_KEY` | secret | Key for the organizer view; unset turns it off |
 | `UI_ORIGIN` | empty | The only browser origin allowed by CORS |
@@ -80,7 +80,7 @@ Every variable each service reads, as in `system.yaml`. Secrets have no default;
 | `JEV_BUDGET_PER_IDEA` | `15` | Most successful Jev calls one idea may make |
 | `COACH_API_KEY` | secret | Chef's model (Gemini); without it Chef pauses |
 | `COACH_URL` | Gemini's OpenAI-compatible endpoint | Any OpenAI-compatible chat completions URL |
-| `COACH_MODEL` | `gemini-3.5-flash,gemini-3-flash-preview,gemini-3.1-flash-lite` | Tried in order while the step's 16 s budget allows |
+| `COACH_MODEL` | `gemini-3-flash-preview,gemini-3.1-flash-lite,gemini-3.5-flash` | Tried in order while the step's 16 s budget allows |
 | `UI_ORIGIN` | empty | The only browser origin allowed by CORS |
 
 ## Tests and coverage

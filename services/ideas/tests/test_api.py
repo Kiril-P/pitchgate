@@ -51,7 +51,7 @@ def test_a_pitch_is_saved_then_scored_across_the_seam(client, review):
 def test_every_call_to_review_has_a_timeout_and_slow_calls_get_the_long_one(client, review):
     pitch(client)
     timeouts = {call["path"].split("/")[1]: call["timeout"] for call in review.calls}
-    assert timeouts == {"rounds": 30, "ideas": 5}
+    assert timeouts == {"rounds": 30, "ideas": 25}
 
 
 def test_bad_pitches_name_the_field(client):
@@ -271,7 +271,7 @@ def test_config_defaults():
     assert (config["PORT"], config["REVIEW_URL"], config["REVIEW_TIMEOUT_S"], config["REVIEW_SLOW_TIMEOUT_S"]) == (
         8000,
         "http://review:8000",
-        5,
+        25,
         30,
     )
     assert config["UI_ORIGIN"] == ""

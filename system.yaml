@@ -30,7 +30,7 @@ services:
       VERSION: { default: dev, description: Commit SHA reported by /health; set at image build time }
       DB_CONNECT_ATTEMPTS: { default: 8, description: Connection attempts at startup while a paused database resumes (backoff 2 to 20 s) }
       REVIEW_URL: { default: "http://review:8000", description: Base URL of the review service }
-      REVIEW_TIMEOUT_S: { default: 5, description: Timeout for calls to review that do not wait on Jev or Chef }
+      REVIEW_TIMEOUT_S: { default: 25, description: Timeout for calls to review that do not wait on Jev or Chef; long enough for a sleeping review to start }
       REVIEW_SLOW_TIMEOUT_S: { default: 30, description: Timeout for calls to review that wait on Jev or Chef }
       ORGANIZER_KEY: { secret: true, description: Key for GET /organizer; when unset the organizer view is off }
       UI_ORIGIN: { default: "", description: The only browser origin allowed by CORS (the storage static website); empty allows none }
@@ -42,7 +42,7 @@ services:
           - GET /ideas/{idea_id}/sessions
           - DELETE /ideas/{idea_id}
           - POST /summaries
-        timeout_s: 5
+        timeout_s: 25
         on_failure: >-
           The idea page still loads with the founder's own text and a "Scores and Chef's questions can't be loaded right now"
           notice; boards show ideas without labels. Answers, logs and deletes are refused with a 503 and save nothing.
@@ -82,7 +82,7 @@ services:
       JEV_BUDGET_PER_IDEA: { default: 15, description: Most successful Jev calls one idea may make }
       COACH_API_KEY: { secret: true, description: Key for Chef's OpenAI-compatible chat endpoint (Gemini); without it Chef pauses }
       COACH_URL: { default: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", description: Chef's chat endpoint }
-      COACH_MODEL: { default: "gemini-3.5-flash,gemini-3-flash-preview,gemini-3.1-flash-lite", description: "Chef's models, tried in order while the step's time budget allows" }
+      COACH_MODEL: { default: "gemini-3-flash-preview,gemini-3.1-flash-lite,gemini-3.5-flash", description: "Chef's models, tried in order while the step's time budget allows" }
       UI_ORIGIN: { default: "", description: The only browser origin allowed by CORS (the storage static website); empty allows none }
     calls: []
     azure:
