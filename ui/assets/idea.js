@@ -418,6 +418,40 @@ function render(found, anchor) {
   renderPack(idea, review);
   setUp(main);
   scrollToAnchor(anchor);
+  if (review) {
+    clearTimeout(reviewRetry);
+  } else {
+    retryReviewSoon(1);
+  }
+}
+
+// A review service that has scaled to zero, with a paused database, can take about a minute to answer.
+// Until then the page asks again on its own, and only re-renders once review's side is back.
+var REVIEW_RETRY_MS = 10000;
+var REVIEW_RETRIES = 6;
+var reviewRetry = null;
+
+function retryReviewSoon(attempt) {
+  clearTimeout(reviewRetry);
+  if (attempt > REVIEW_RETRIES) {
+    setText("[data-review-retry]", "");
+    return;
+  }
+  setText("[data-review-retry]", "Retrying on its own (" + attempt + " of " + REVIEW_RETRIES + ")…");
+  reviewRetry = setTimeout(function () {
+    api
+      .ideas(path)
+      .then(function (found) {
+        if (found.review) {
+          render(found, null);
+        } else {
+          retryReviewSoon(attempt + 1);
+        }
+      })
+      .catch(function () {
+        retryReviewSoon(attempt + 1);
+      });
+  }, REVIEW_RETRY_MS);
 }
 
 function scrollToAnchor(anchor) {

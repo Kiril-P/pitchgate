@@ -15,7 +15,7 @@ SEARCH_TIMEOUT = 12
 SEARCH_BUDGET_S = 13
 DEFAULT_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 SEARCH_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-DEFAULT_MODEL = "gemini-3.5-flash,gemini-3-flash-preview,gemini-3.1-flash-lite"
+DEFAULT_MODEL = "gemini-3-flash-preview,gemini-3.1-flash-lite,gemini-3.5-flash"
 
 TONES = ("supportive", "tough", "ramsay")
 DEFAULT_TONE = "tough"

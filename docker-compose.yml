@@ -41,7 +41,7 @@ services:
     environment:
       DATABASE_URL: mssql://ideas_app:${IDEAS_DB_PASSWORD}@sql:1433/ideas
       REVIEW_URL: http://review:8000
-      REVIEW_TIMEOUT_S: ${REVIEW_TIMEOUT_S:-5}
+      REVIEW_TIMEOUT_S: ${REVIEW_TIMEOUT_S:-25}
       REVIEW_SLOW_TIMEOUT_S: ${REVIEW_SLOW_TIMEOUT_S:-30}
       UI_ORIGIN: http://localhost:8080
       ORGANIZER_KEY: ${ORGANIZER_KEY:-}
